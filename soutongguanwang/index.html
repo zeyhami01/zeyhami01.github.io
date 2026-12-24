@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜同官网_同城生活服务_本地资讯指南</title>
+<meta name="description" content="搜同官网是面向本地生活的一站式信息平台，提供同城资讯、商家推荐、活动日历与实用指南，帮助你在城市中高效找到所需服务与生活灵感。">
+<meta name="keywords" content="搜同官网,同城生活服务,本地资讯,商家推荐,活动日历">
+<meta name="author" content="搜同官网">
+<meta name="theme-color" content="#124e5a">
+<link rel="canonical" href="https://www.soutong.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="搜同官网_同城生活服务_本地资讯指南">
+<meta property="og:description" content="面向本地生活的一站式信息平台，提供同城资讯、商家推荐、活动日历与实用指南。">
+<meta property="og:url" content="https://www.soutong.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "搜同官网",
+  "url": "https://www.soutong.example/",
+  "description": "搜同官网是面向本地生活的一站式信息平台，提供同城资讯、商家推荐、活动日历与实用指南。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "搜同官网",
+    "url": "https://www.soutong.example/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80"
+    }
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#124e5a;
+  --brand-2:#1f7a8c;
+  --brand-3:#7fc8c2;
+  --accent:#e9a23b;
+  --ink:#16262b;
+  --ink-2:#41575e;
+  --line:#dfe8e9;
+  --bg:#f7fbfb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,78,90,.10);
+  --shadow-sm:0 4px 14px rgba(18,78,90,.08);
+  --fs-base:clamp(.95rem,.9rem + .2vw,1.06rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:var(--fs-base);
+  line-height:1.75;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(1.85rem,1.2rem + 3vw,3.2rem)}
+h2{font-size:clamp(1.35rem,1.05rem + 1.4vw,2.05rem)}
+h3{font-size:clamp(1.08rem,.98rem + .5vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7em 1.2em;z-index:999;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ===== header ===== */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.22rem;color:var(--brand);text-decoration:none;letter-spacing:.02em;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand-2),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+  box-shadow:var(--shadow-sm);
+}
+.nav-toggle{
+  border:1px solid var(--line);background:#fff;color:var(--brand);
+  width:46px;height:42px;border-radius:12px;display:none;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;
+}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--brand);border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-list{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.5em .85em;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;transition:.2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#e8f4f4;color:var(--brand);text-decoration:none}
+.header-cta{
+  background:var(--brand);color:#fff;padding:.55em 1.15em;border-radius:999px;
+  font-size:.92rem;font-weight:700;transition:.2s;white-space:nowrap;
+}
+.header-cta:hover{background:#0d3d47;text-decoration:none;transform:translateY(-1px)}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+
+/* ===== hero ===== */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(140deg,#0d3d47 0%,#124e5a 42%,#1f7a8c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(127,200,194,.42),transparent 55%),
+             radial-gradient(circle at 8% 88%,rgba(233,162,59,.28),transparent 52%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;padding:clamp(2.6rem,5vw,4.6rem) 0}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.35em 1em;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:1.1rem;
+}
+.hero h1{color:#fff;margin-bottom:.5em}
+.hero h1 small{display:block;font-size:.44em;font-weight:600;opacity:.85;margin-top:.6em;letter-spacing:.04em}
+.hero p.lead{font-size:clamp(1rem,.95rem + .35vw,1.16rem);color:rgba(255,255,255,.9);max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72em 1.5em;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;text-decoration:none;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#241a05;box-shadow:0 8px 20px rgba(233,162,59,.34)}
+.btn-primary:hover{background:#f2b155}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.2)}
+.hero-stats div{min-width:92px}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.hero-stats span{font-size:.85rem;color:rgba(255,255,255,.78)}
+.hero-art{
+  border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.22);
+  transform:rotate(1.4deg);transition:transform .5s ease;
+}
+.hero-art:hover{transform:rotate(0deg) scale(1.015)}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* ===== sections ===== */
+section{scroll-margin-top:88px}
+.sec{padding:clamp(2.6rem,5vw,4.4rem) 0}
+.sec-head{max-width:46em;margin-bottom:2.2rem}
+.sec-eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.16em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.6rem;
+}
+.sec-head p{color:var(--ink-2);margin-bottom:0}
+.alt{background:#eef6f6}
+
+/* feature grid */
+.grid{display:grid;gap:1.3rem}
+.g-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.card h3{color:var(--brand);margin-bottom:.45em}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0}
+.card .num{
+  display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,#e7f4f3,#d3ecea);color:var(--brand);font-weight:800;margin-bottom:.9rem;
+}
+
+/* search + filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+.search-box{position:relative;flex:1 1 260px;max-width:420px}
+.search-box input{
+  width:100%;padding:.72em 1em .72em 2.5em;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.95rem;color:var(--ink);transition:.2s;
+}
+.search-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(31,122,140,.13);outline:none}
+.search-box .ico{position:absolute;left:.9em;top:50%;transform:translateY(-50%);color:var(--brand-2);font-size:.95rem;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42em 1em;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-note{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);background:#fff}
+.empty-note.show{display:block}
+
+/* listing cards */
+.list-grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;
+}
+.item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.item img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.item-body{padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tag{
+  align-self:flex-start;background:#e7f4f3;color:var(--brand);border-radius:999px;
+  padding:.15em .8em;font-size:.78rem;font-weight:700;
+}
+.item h3{margin:0;font-size:1.08rem}
+.item .desc{color:var(--ink-2);font-size:.92rem;flex:1;margin:0}
+.item-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  border-top:1px solid var(--line);padding-top:.8rem;margin-top:.2rem;
+}
+.meta{font-size:.82rem;color:#6a8288}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:999px;padding:.32em .85em;font-size:.83rem;font-weight:700;cursor:pointer;transition:.2s;
+}
+.act:hover{border-color:var(--brand-3);color:var(--brand)}
+.act.liked{background:#fff2dd;border-color:var(--accent);color:#8a5a09}
+.act.saved{background:#e7f4f3;border-color:var(--brand-3);color:var(--brand)}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.cal-day{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;
+  transition:.22s;
+}
+.cal-day:hover{border-color:var(--brand-3);box-shadow:var(--shadow-sm)}
+.cal-day b{display:block;font-size:1.35rem;color:var(--brand);line-height:1.2}
+.cal-day span{display:block;font-size:.82rem;color:#6a8288;margin-bottom:.6rem}
+.cal-day p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* accordion */
+.faq-list{display:grid;gap:.8rem;max-width:60rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#e7f4f3;color:var(--brand);
+  display:grid;place-items:center;font-weight:800;transition:.25s;
+}
+.faq-q[aria-expanded="true"] .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;color:var(--ink-2)}
+.faq-a .inner{padding:0 1.2rem 1.1rem;font-size:.95rem}
+.faq-a .inner p{margin-bottom:.7em}
+.faq-a .inner p:last-child{margin-bottom:0}
+
+/* guide split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split img{border-radius:18px;box-shadow:var(--shadow)}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.65rem}
+.checklist li{position:relative;padding-left:1.9em;color:var(--ink-2)}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:.05em;width:1.35em;height:1.35em;
+  display:grid;place-items:center;background:#e7f4f3;color:var(--brand);border-radius:50%;font-size:.78em;font-weight:800;
+}
+
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;text-align:center}
+.numbers div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1rem;box-shadow:var(--shadow-sm)}
+.numbers strong{display:block;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem);color:var(--brand);line-height:1.15}
+.numbers span{font-size:.88rem;color:var(--ink-2)}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand),#1f7a8c);color:#fff;border-radius:22px;
+  padding:clamp(2rem,4vw,3rem);display:grid;grid-template-columns:1.4fr auto;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta-band h2{color:#fff;margin-bottom:.35em}
+.cta-band p{color:rgba(255,255,255,.88);margin:0}
+
+/* footer */
+.site-footer{background:#0c353e;color:#cfe2e5;padding:3rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.site-footer a{color:#bcd6da;font-size:.92rem}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.site-footer p{font-size:.9rem;color:#a9c4c8}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.85rem;color:#8fadb2;
+}
+
+/* toast + modal + top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,140%);
+  background:#0c353e;color:#fff;padding:.75em 1.4em;border-radius:999px;
+  font-size:.9rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  z-index:300;transition:transform .32s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(10,32,38,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:400;
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.8rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative;animation:pop .26s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{margin-bottom:.5em;color:var(--brand)}
+.modal p{color:var(--ink-2);font-size:.94rem}
+.modal-close{
+  position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:1rem;cursor:pointer;
+}
+.modal-close:hover{background:#e7f4f3;color:var(--brand)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:14px;
+  background:var(--brand);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(10px);transition:.28s;z-index:200;font-size:1.05rem;
+}
+.back-top.show{opacity:1;visibility:visible;transform:none}
+.back-top:hover{background:#0d3d47}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-art{transform:none}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.6rem 5vw 1rem;
+    box-shadow:0 12px 26px rgba(18,78,90,.12);
+    max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:.28s;pointer-events:none;
+  }
+  .nav-list.open{max-height:70vh;opacity:1;visibility:visible;pointer-events:auto;overflow-y:auto}
+  .nav-list li{border-bottom:1px solid #eef4f4}
+  .nav-list li:last-child{border-bottom:0}
+  .nav-list a{padding:.85em .6em}
+  .header-cta{display:none}
+  .hero-stats{gap:1.2rem}
+  .hero-actions .btn{flex:1 1 100%}
+  .footer-grid{grid-template-columns:1fr}
+  .toolbar{gap:.6rem}
+  .search-box{max-width:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="搜同官网 首页">
+      <span class="logo-mark" aria-hidden="true">搜</span>
+      <span>搜同官网</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开或收起导航菜单" aria-expanded="false" aria-controls="navList">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#services">平台服务</a></li>
+        <li><a href="#discover">精选推荐</a></li>
+        <li><a href="#calendar">同城日历</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">关于我们</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="#contact">加入搜同社区</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-badge">本地生活信息平台 · 2026 冬季更新</span>
+        <h1>搜同官网
+          <small>同城生活服务聚合 · 本地资讯与商家推荐指南</small>
+        </h1>
+        <p class="lead">搜同官网以城市为坐标，把散落各处的同城资讯、生活服务与商家推荐重新整理成清晰的路线。你可以在这里查找周边服务、了解本地活动、比对实用指南，让每一次出门都有明确去处。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#discover">浏览精选推荐</a>
+          <a class="btn btn-ghost" href="#services">了解平台服务</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>128</strong><span>覆盖城市与城区</span></div>
+          <div><strong>4.6万</strong><span>已收录本地商家</span></div>
+          <div><strong>92%</strong><span>信息更新及时率</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1000&q=80"
+             alt="搜同官网展示的城市街区与本地生活服务场景，阳光下的街道与店铺招牌清晰可见"
+             width="1000" height="750" loading="eager" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">Platform Services</span>
+        <h2>搜同官网提供的四类核心服务</h2>
+        <p>搜同官网并不只是信息目录，而是围绕"找得到、看得懂、去得了"三个环节设计的本地生活服务系统。从需求发起到线下体验，每个环节都有对应的工具与内容支撑。</p>
+      </div>
+      <div class="grid g-4">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>同城资讯速览</h3>
+          <p>每日汇总本地交通、商圈、便民与公共活动信息，配合时间线索整理，让你在通勤路上就能掌握当天值得关注的城市动态。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>商家推荐比对</h3>
+          <p>按品类与距离组织商家卡片，展示营业时间、服务范围与常见评价维度，帮助你在出发前完成初步筛选，减少无效往返。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>活动日历提醒</h3>
+          <p>把散落的周末市集、展览、讲座与亲子活动放入同一张日历，支持按星期与主题查看，方便提前安排家庭与朋友行程。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">04</span>
+          <h3>生活指南沉淀</h3>
+          <p>将高频问题的解决办法写成可复用的指南，例如办事流程、就医路线、季节性提示，让经验不随一次对话结束而流失。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOVER -->
+  <section class="sec alt" id="discover">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">Curated Picks</span>
+        <h2>精选推荐：按主题筛选你的城市路线</h2>
+        <p>下面六个专题来自搜同官网编辑部与社区用户的共同维护。输入关键词可实时过滤，点击标签可快速切换主题；每张卡片都支持收藏与点赞，状态会保留在当前页面会话中。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="search-box">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <label for="searchInput" class="skip">搜索专题</label>
+          <input id="searchInput" type="search" placeholder="搜索专题，例如：夜宵、书店、亲子" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="主题标签筛选">
+          <button class="chip" data-filter="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="餐饮" aria-pressed="false">餐饮</button>
+          <button class="chip" data-filter="文化" aria-pressed="false">文化</button>
+          <button class="chip" data-filter="亲子" aria-pressed="false">亲子</button>
+          <button class="chip" data-filter="便民" aria-pressed="false">便民</button>
+          <button class="chip" data-filter="休闲" aria-pressed="false">休闲</button>
+        </div>
+      </div>
+
+      <div class="list-grid" id="pickGrid">
+        <article class="item reveal" data-cat="餐饮" data-title="夜宵街区 深夜食堂 本地小吃">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80"
+               alt="本地夜宵街区小吃摊位与热气腾腾的招牌菜，体现同城餐饮推荐场景" width="800" height="500" loading="lazy" decoding="async">
+          <div class="item-body">
+            <span class="tag">餐饮</span>
+            <h3>深夜街区寻味路线</h3>
+            <p class="desc">沿着两条主干道串起的小吃摊、夜宵面馆与深夜甜品铺，附营业时间与排队提示，适合加班后与周末夜间的轻量出发。</p>
+            <div class="item-foot">
+              <span class="meta">更新于 2026-12-01</span>
+              <div class="item-foot-tools">
+                <button class="act like" aria-pressed="false">♥ 赞 <span class="n">36</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item reveal" data-cat="文化" data-title="独立书店 阅读空间 城市展览">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80"
+               alt="城市独立书店书架与阅读区，反映搜同官网文化类本地读书推荐主题" width="800" height="500" loading="lazy" decoding="async">
+          <div class="item-body">
+            <span class="tag">文化</span>
+            <h3>城市阅读空间地图</h3>
+            <p class="desc">收录八家适合长时间停留的书店与小型展空间，标注座位、插座与安静程度，并附上工作日下午的到访建议。</p>
+            <div class="item-foot">
+              <span class="meta">更新于 2026-11-28</span>
+              <div class="item-foot-tools">
+                <button class="act like" aria-pressed="false">♥ 赞 <span class="n">24</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item reveal" data-cat="亲子" data-title="周末亲子 自然公园 手作工坊">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80"
+               alt="家长带孩子在城市公园草地上活动的亲子周末场景，对应同城亲子活动推荐" width="800" height="500" loading="lazy" decoding="async">
+          <div class="item-body">
+            <span class="tag">亲子</span>
+            <h3>周末亲子半日方案</h3>
+            <p class="desc">从自然公园到社区手作工坊的组合路线，考虑午睡与用餐时间，提供雨天可替换的室内备选，减少临时改计划的焦虑。</p>
+            <div class="item-foot">
+              <span class="meta">更新于 2026-11-25</span>
+              <div class="item-foot-tools">
+                <button class="act like" aria-pressed="false">♥ 赞 <span class="n">41</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item reveal" data-cat="便民" data-title="生活办事 社区服务 窗口指引">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+               alt="社区服务窗口与办事指引标识，展示搜同官网便民服务类内容" width="800" height="500" loading="lazy" decoding="async">
+          <div class="item-body">
+            <span class="tag">便民</span>
+            <h3>社区办事窗口速查</h3>
+            <p class="desc">把常见事项按"材料—窗口—时长"三段式排列，标注午间是否开放与预约方式，让你出发一次就能办完主要手续。</p>
+            <div class="item-foot">
+              <span class="meta">更新于 2026-11-20</span>
+              <div class="item-foot-tools">
+                <button class="act like" aria-pressed="false">♥ 赞 <span class="n">18</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item reveal" data-cat="休闲" data-title="城市散步 咖啡馆 慢生活">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
+               alt="城市街角咖啡馆窗边座位与城市街道景色，对应同城休闲散步主题" width="800" height="500" loading="lazy" decoding="async">
+          <div class="item-body">
+            <span class="tag">休闲</span>
+            <h3>城市慢行散步环线</h3>
+            <p class="desc">一条约四点五公里的环线，串联老街区、河岸步道与三处咖啡馆休息点，全程平缓，适合傍晚出发与朋友边走边聊。</p>
+            <div class="item-foot">
+              <span class="meta">更新于 2026-11-18</span>
+              <div class="item-foot-tools">
+                <button class="act like" aria-pressed="false">♥ 赞 <span class="n">29</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item reveal" data-cat="餐饮" data-title="早市 生鲜 早餐铺 市集">
+          <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80"
+               alt="清晨城市早市的生鲜摊位与热气早餐，展示同城生活服务中的市集推荐" width="800" height="500" loading="lazy" decoding="async">
+          <div class="item-body">
+            <span class="tag">餐饮</span>
+            <h3>清晨早市与早餐铺</h3>
+            <p class="desc">整理三处早市的开市时间与主打品类，搭配周边十年以上的早餐铺，告诉你几点到人最少、哪条巷子更容易停车。</p>
+            <div class="item-foot">
+              <span class="meta">更新于 2026-11-15</span>
+              <div class="item-foot-tools">
+                <button class="act like" aria-pressed="false">♥ 赞 <span class="n">33</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的专题，试试更换关键词，或点击"全部"查看完整列表。</p>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="sec" id="calendar">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">Local Calendar</span>
+        <h2>本周同城活动日历</h2>
+        <p>搜同官网把未来一周值得留意的本地活动集中呈现，方便你按时间与体量安排。以下信息为编辑整理的时间提示，具体安排以场地公告为准。</p>
+      </div>
+      <div class="cal">
+        <div class="cal-day reveal"><b>12 / 03</b><span>周四 · 工作日晚间</span><p>社区图书馆夜读开放，延长至 21:30，提供安静自习区与免费热水。</p></div>
+        <div class="cal-day reveal"><b>12 / 04</b><span>周五 · 街区市集</span><p>中心广场手作市集开市，以本地小食与布艺摊位为主，晚间有音乐演出。</p></div>
+        <div class="cal-day reveal"><b>12 / 05</b><span>周六 · 亲子日</span><p>城市植物园亲子自然课，上午场与下午场各两场，需提前在线登记。</p></div>
+        <div class="cal-day reveal"><b>12 / 06</b><span>周日 · 文化展</span><p>老仓库展览馆举办城市影像展，免费入场，下午两点有策展人导览。</p></div>
+        <div class="cal-day reveal"><b>12 / 07</b><span>周一 · 便民服务</span><p>社区卫生服务站设便民咨询台，可现场办理常用证明与健康档案查询。</p></div>
+        <div class="cal-day reveal"><b>12 / 08</b><span>周二 · 慢行活动</span><p>河岸步道夜间慢行团集合，全程约一小时，适合下班后的轻量运动。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="sec alt" id="guide">
+    <div class="wrap split">
+      <figure class="reveal">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80"
+             alt="用户在城市中查看手机上的本地生活信息，对应搜同官网使用指南与筛选技巧" width="900" height="600" loading="lazy" decoding="async">
+      </figure>
+      <div class="reveal">
+        <span class="sec-eyebrow">How To Use</span>
+        <h2>用好搜同官网的四个习惯</h2>
+        <p>信息平台的价值取决于使用方式。搜同官网建议先缩小范围、再看细节，并养成把有用内容收藏起来的习惯，这样下次同类需求就不必从零开始。</p>
+        <ul class="checklist">
+          <li><strong>先定范围：</strong>用关键词加区域的方式描述需求，比泛泛搜索更容易命中真正可去的地点。</li>
+          <li><strong>看时间字段：</strong>营业时间、活动日期与更新日期决定信息是否仍然有效，优先选择近期更新的条目。</li>
+          <li><strong>收藏而非截图：</strong>使用页面上的收藏按钮，让路线与店铺保持在可检索的列表内，避免截图散落在相册。</li>
+          <li><strong>交叉核对：</strong>涉及办事流程与公共活动时，以前往前的官方公告为准，平台内容作为方向参考。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="sec" aria-label="平台数据概览">
+    <div class="wrap">
+      <div class="numbers">
+        <div class="reveal"><strong>128</strong><span>覆盖城市与城区</span></div>
+        <div class="reveal"><strong>4.6万+</strong><span>收录本地商家</span></div>
+        <div class="reveal"><strong>1.2万</strong><span>每周更新资讯条数</span></div>
+        <div class="reveal"><strong>92%</strong><span>信息更新及时率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>关于搜同官网的常见问题</h2>
+        <p>点击问题即可展开查看说明，这些内容整理自社区用户的高频疑问，后续会根据实际反馈持续补充。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">搜同官网的信息来源是什么？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="inner"><p>内容由两部分构成：编辑团队实地核对的公开信息，以及社区用户提交并经整理的经验条目。每条内容会标注更新日期，便于你判断时效性。</p><p>对于涉及公共服务的流程类信息，平台会保留指向官方渠道的提示，建议以官方最新公告为准。</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">如何快速找到附近可去的服务？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="inner"><p>在精选推荐的搜索框中输入品类词，例如"夜宵""书店""亲子"，再配合标签筛选缩小范围。结果会即时刷新，不需要跳转页面。</p><p>如果你已经确定区域，可以把区域名称一并写入关键词，例如"河岸 咖啡"，这样命中的条目通常更贴近实际出行范围。</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">点赞和收藏状态会保留吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="inner"><p>在当前页面会话内，点赞与收藏状态会即时显示变化，按钮样式同步切换，方便你确认操作已生效。刷新页面后状态会重置。</p><p>收藏功能的设计初衷是让你在浏览过程中标记感兴趣的条目，专注当下决策，而不是替代长期记录工具。</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">商家信息与活动时间如有变动怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="inner"><p>季节性调整、临时闭店与天气变化都可能影响实际安排。建议出发前通过页面提供的信息再次确认，并为重要行程预留替代方案。</p><p>我们也欢迎用户反馈已失效的条目，编辑会结合多方信息进行复核后更新。</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">如何在手机上更方便地浏览？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="inner"><p>页面采用响应式布局，会自动适应手机屏幕宽度，导航可折叠展开，卡片在窄屏下改为单列排列，拇指操作更顺手。</p><p>浏览长页面时可使用右下角按钮快速回到顶部，避免反复滑动。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / ABOUT -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>把你知道的本地好去处告诉搜同官网</h2>
+          <p>社区内容的质量来自持续补充。如果你熟悉某个街区的餐饮、文化或便民资源，欢迎把它写成条目线索提交给我们，一起让城市信息更完整。</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="openSubmit">提交线索</button>
+        </div>
+      </div>
+
+      <div class="grid g-3" style="margin-top:2.4rem">
+        <article class="card reveal">
+          <h3>关于搜同官网</h3>
+          <p>搜同官网是一个面向本地生活的信息平台，致力于把城市里的服务、活动与经验整理成可查找、可比较、可复用的内容，减少出行前的信息成本。</p>
+        </article>
+        <article class="card reveal">
+          <h3>内容准则</h3>
+          <p>所有条目以实用性为先：说明能做什么、什么时候去、需要准备什么。我们避免夸张表述，优先呈现可验证的时间与地点信息。</p>
+        </article>
+        <article class="card reveal">
+          <h3>联系与反馈</h3>
+          <p>邮箱：hello@soutong.example<br>工作时间：工作日 9:00–18:00<br>线索与纠错均通过同一入口处理，通常在两个工作日内回复。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>搜同官网</h3>
+        <p>同城生活服务聚合 · 本地资讯与商家推荐指南。以城市为坐标，整理值得一去的地点与活动，帮助你把每一次出门安排得更从容。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#services">平台服务</a></li>
+          <li><a href="#discover">精选推荐</a></li>
+          <li><a href="#calendar">同城日历</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容主题</h3>
+        <ul>
+          <li><a href="#discover">餐饮与夜宵路线</a></li>
+          <li><a href="#discover">文化阅读空间</a></li>
+          <li><a href="#discover">周末亲子方案</a></li>
+          <li><a href="#discover">便民办事指引</a></li>
+          <li><a href="#discover">城市慢行散步</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系搜同官网</h3>
+        <ul>
+          <li><a href="mailto:hello@soutong.example">hello@soutong.example</a></li>
+          <li>工作日 9:00–18:00</li>
+          <li>线索提交：通过页面"提交线索"入口</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 搜同官网 · 本地生活信息平台</span>
+      <span>页面内容仅供参考，公共事务信息请以官方公告为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提交本地线索</h3>
+    <p>请说明街区、店名或活动名称，以及你希望我们核实的关键信息（时间、品类、适合人群）。内容将由编辑复核后决定是否收录。</p>
+    <div class="modal-actions">
+      <a class="btn btn-primary" href="mailto:hello@soutong.example?subject=本地线索提交">发送邮件</a>
+      <button class="btn btn-ghost" id="copyMail" style="color:var(--brand);border-color:var(--line);background:#fff">复制邮箱地址</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#pickGrid .item'));
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = '全部';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(item){
+      var cat = item.getAttribute('data-cat');
+      var text = (item.getAttribute('data-title') + ' ' + item.textContent).toLowerCase();
+      var catOk = (activeFilter === '全部') || (cat === activeFilter);
+      var kwOk = (!kw) || text.indexOf(kw) > -1;
+      var ok = catOk && kwOk;
+      item.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyNote.classList.toggle('show', shown === 0);
+  }
+
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  items.forEach(function(item){
+    var likeBtn = item.querySelector('.like');
+    var saveBtn = item.querySelector('.save');
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var n = likeBtn.querySelector('.n');
+        var liked = likeBtn.getAttribute('aria-pressed') === 'true';
+        if(liked){
+          likeBtn.setAttribute('aria-pressed','false');
+          likeBtn.classList.remove('liked');
+          n.textContent = Math.max(0, parseInt(n.textContent,10) - 1);
+          showToast('已取消点赞');
+        }else{
+          likeBtn.setAttribute('aria-pressed','true');
+          likeBtn.classList.add('liked');
+          n.textContent = parseInt(n.textContent,10) + 1;
+          showToast('感谢你的认可，已点赞');
+        }
+      });
+    }
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+        if(saved){
+          saveBtn.setAttribute('aria-pressed','false');
+          saveBtn.classList.remove('saved');
+          saveBtn.textContent = '☆ 收藏';
+          showToast('已取消收藏');
+        }else{
+          saveBtn.setAttribute('aria-pressed','true');
+          saveBtn.classList.add('saved');
+          saveBtn.textContent = '★ 已收藏';
+          showToast('已加入收藏列表');
+        }
+      });
+    }
+  });
+
+  /* FAQ 折叠 */
+  var faqBtns = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  faqBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.nextElementSibling;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      if(open){
+        btn.setAttribute('aria-expanded','false');
+        panel.style.maxHeight = '0px';
+      }else{
+        btn.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var openSubmit = document.getElementById('openSubmit');
+  var modalClose = document.getElementById('modalClose');
+  var copyMail = document.getElementById('copyMail');
+  function openModal(){ modal.classList.add('show'); modalClose.focus(); }
+  function closeModal(){ modal.classList.remove('show'); }
+  if(openSubmit){ openSubmit.addEventListener('click', openModal); }
+  if(modalClose){ modalClose.addEventListener('click', closeModal); }
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  function copyText(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb, function(){ fallback(text, cb); });
+    }else{ fallback(text, cb); }
+  }
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(err){}
+    document.body.removeChild(ta);
+    cb();
+  }
+  if(copyMail){
+    copyMail.addEventListener('click', function(){
+      copyText('hello@soutong.example', function(){
+        showToast('邮箱地址已复制');
+        closeModal();
+      });
+    });
+  }
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动显现 */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
